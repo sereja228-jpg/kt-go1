@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input id="msg" placeholder="Введите сообщение" onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">Отправить</button>
+<pre id="chat"></pre>
+
+<script>
+let ws = new WebSocket("ws://localhost:8080/ws");
+ws.onmessage = e => chat.textContent += e.data + "\n";
+function send() {
+  ws.send(msg.value);
+  msg.value = "";
+}
+</script>
+</body>
+</html>
